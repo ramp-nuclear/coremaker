@@ -134,8 +134,7 @@ When they are available, we will probably remember to reference them here.
 
 Core Specification
 ==================
-Full core specification examples will be found in the ``Core Examples`` notebook
-(forthcoming).
+Full core specification examples can be found in the :doc:`Core Examples` notebook.
 
 
 *****************
