@@ -9,4 +9,6 @@ These examples are given as jupyter notebooks, as follows:
 
    Material Specification
    Element Examples
-   Core Examples
+
+.. note::
+   A ``Core Examples`` notebook is forthcoming and will be added here.

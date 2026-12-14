@@ -133,7 +133,71 @@ When they are available, we will probably remember to reference them here.
 
 Core Specification
 ==================
-Full core specification examples can be found in :doc:`Core Examples` notebook.
+Full core specification examples will be found in the ``Core Examples`` notebook
+(forthcoming).
+
+
+*****************
+Reading a Core
+*****************
+Once a core has been built (or loaded from a file), downstream tools — such as
+visualisers and adapters to neutron-transport codes — need to query it.
+The main entry points on :class:`~coremaker.core.Core` are described below.
+
+Iterating all nodes
+===================
+:attr:`~coremaker.protocols.core.Core.nodes` yields every ``(path, node)``
+pair in the core, covering both the central tree and every element placed
+in the grid::
+
+    for path, node in core.nodes:
+        print(path, node.geometry, node.mixture)
+
+For targeted access to a single node by its path, use
+:meth:`~coremaker.core.Core.__getitem__`::
+
+    from pathlib import PurePath
+    node = core[PurePath("A1/fuel_pin/pellet")]
+
+Getting components ready for rendering
+=======================================
+A *component* is the basic unit that downstream codes consume: a fully defined 
+geometry paired with a homogeneous material.
+:attr:`~coremaker.protocols.core.Core.named_components` yields
+``(path, component)`` pairs for every such region in the core::
+
+    for path, component in core.named_components:
+        print(path, component.geometry, component.mixture)
+
+Tree structures that have exclusive children are rendered into holed geometries,
+where each resulting component 
+
+Spatial positioning: transforms and absolute geometries
+=======================================================
+Every node has a position in the core.
+:meth:`~coremaker.protocols.core.Core.transform_of` returns the absolute
+:class:`~coremaker.transform.Transform` mapping the node's local frame to
+the global frame::
+
+    from pathlib import PurePath
+    transform = core.transform_of(PurePath("A1/fuel_pin/pellet")
+    print(transform.matrix)
+
+When only the geometry expressed in the global frame is needed, use
+:meth:`~coremaker.protocols.core.Core.geometry_of` directly::
+
+    geometry = core.geometry_of(PurePath("A1/fuel_pin/pellet")
+
+Iterating lattice sites
+========================
+:meth:`~coremaker.protocols.core.Core.lattices` yields a
+``(path, transform, lattice)`` triplet for each lattice in the grid.
+The transform gives the lattice's position in the global frame, and the
+lattice object provides pitch, shape, and per-site positions::
+
+    for path, transform, lattice in core.lattices():
+        print(path, transform.matrix)
+        # lattice.center(index) gives each site's offset in the lattice frame
 
 
 .. _PNNL compendium: https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev2.pdf
