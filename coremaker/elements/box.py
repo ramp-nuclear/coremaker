@@ -31,7 +31,7 @@ def _framebox(
     element = Tree()
     element.nodes[frame_name] = Node(Box(ORIGIN, tuple(frame_dimensions)), transform=transform)
     element.graft(picture, frame_name, ChildType.inclusive)
-    for sign_vec in map(lambda x: np.array(x, ndmin=1), filter(any, product([-1, 0, 1], repeat=3))):
+    for sign_vec in (np.array(x, ndmin=1) for x in filter(any, product([-1, 0, 1], repeat=3))):
         dimensions = (frame_dimensions - picture_dimensions) / 2 - sign_vec * picture_translation
         unmoved = np.abs(sign_vec) == 0
         dimensions[unmoved] = picture_dimensions[unmoved]
@@ -239,14 +239,14 @@ def excludeframe_to_framebox(
     by FrameBox if the original ExcludeFrame data was used in FrameBox directly.
 
     """
-    frame_name, frame = list(excludeframe.roots())[0]
+    frame_name, frame = next(iter(excludeframe.roots()))
     frame_mixture = frame.mixture
     # Safe because we know the root geometry is a Box geometry
     frame_dimensions = frame.geometry.dimensions  # type:ignore
     picture_transform = excludeframe.get_transform(frame_name / picture_name)
     picture_translation = np.asarray(picture_transform.translation).reshape(3)
     picture = excludeframe.subtree(frame_name / picture_name)
-    picture_root = list(picture.roots())[0][1]
+    picture_root = next(iter(picture.roots()))[1]
     # Safe because we know the picture root geometry is a Box geometry
     picture_dimensions = picture_root.geometry.dimensions  # type:ignore
     return _framebox(
@@ -377,7 +377,7 @@ def split_box_inside_tree(tree: Tree, box_path: PurePath, resolution: tuple[cm, 
             return
     if box_path in tree.inclusive or box_path in tree.external_exclusive:
         raise ValueError(f" The node at {box_path} must have only exclusive children")
-    exclusive_nodes = tree.exclusive[box_path] if box_path in tree.exclusive else []
+    exclusive_nodes = tree.exclusive.get(box_path, [])
     exclusive_geometries = [n.geometry.transform(n.transform) for p, n in exclusive_nodes]
     holes_bbox = union_bounding_box(exclusive_geometries)
     translation = holes_bbox.center - box.center
@@ -401,7 +401,7 @@ def split_box_inside_tree(tree: Tree, box_path: PurePath, resolution: tuple[cm, 
         tree.nodes = frame_box.nodes
     else:
         tree.graft(frame_box, box_path.parent, parent_type)
-    for path, sub_tree in subtrees.items():
+    for sub_tree in subtrees.values():
         for p, root in sub_tree.roots():
             root.transform = identity
         tree.graft(sub_tree, box_path / PICTURE_PATH, ChildType.exclusive)

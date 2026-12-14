@@ -8,8 +8,9 @@ the DRAGON code.
 """
 
 # noinspection NonAsciiCharacters
+from collections.abc import Callable, Iterable
 from itertools import chain
-from typing import Callable, Dict, Iterable, Optional, TypeVar, Union
+from typing import Optional, TypeVar
 
 import numpy as np
 from cytoolz import unique
@@ -22,14 +23,14 @@ from coremaker.protocols.mixture import Chemical
 
 SabTables = Optional[Iterable[Chemical]]
 
-__all__ = ["make_water", "make_light_water", "make_heavy_water"]
+__all__ = ["make_heavy_water", "make_light_water", "make_water"]
 
 
 # noinspection NonAsciiCharacters
 def make_water(
     *,
     temp: float,
-    impurities: Optional[Dict[Isotope, float]],
+    impurities: dict[Isotope, float] | None,
     expand_naturals: bool,
     main_iso: Isotope,
     purity: float,
@@ -79,7 +80,7 @@ def make_water(
 
 def make_light_water(
     temp: float,
-    impurities: Optional[Dict[Isotope, float]] = None,
+    impurities: dict[Isotope, float] | None = None,
     expand_naturals: bool = False,
     sab_tables: SabTables = (Chemical.LightWater, Chemical.HeavyWater),
 ) -> Mixture:
@@ -127,7 +128,7 @@ def make_light_water(
 def make_heavy_water(
     temp: float,
     purity: float = 1.0,
-    impurities: Optional[Dict[Isotope, float]] = None,
+    impurities: dict[Isotope, float] | None = None,
     expand_naturals: bool = False,
     sab_tables: SabTables = None,
 ) -> Mixture:
@@ -171,7 +172,7 @@ def make_heavy_water(
     )
 
 
-ScalVec = TypeVar("ScalVec", bound=Union[float, np.ndarray])
+ScalVec = TypeVar("ScalVec", bound=float | np.ndarray)
 Interp_Func = Callable[[ScalVec], ScalVec]
 
 # Data taken from the open source DRAGON project, which it took from its original sources:
@@ -408,7 +409,7 @@ _Hdens = np.array(
 _H2O = interp1d(_Htemp, _Hdens)
 _D2O_inv = interp1d(_Dtemp, _Ddens_inv)
 
-T = TypeVar("T", bound=Union[np.ndarray, float])
+T = TypeVar("T", bound=np.ndarray | float)
 
 
 def _D2O(temp: T) -> T:

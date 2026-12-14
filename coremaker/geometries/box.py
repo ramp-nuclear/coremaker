@@ -1,7 +1,7 @@
 """A basic 3D box shape."""
 
 import itertools as it
-from typing import Any, Type, TypeVar, Union
+from typing import Any, TypeVar, Union
 
 try:
     from typing import Self
@@ -19,7 +19,7 @@ from coremaker.units import cm
 T = TypeVar("T", bound=(Union["Box", "Rectangle"]))
 
 
-def _deser(cls: Type[T], d: dict[str, Any], *_, **__) -> T:
+def _deser(cls: type[T], d: dict[str, Any], *_, **__) -> T:
     transform = Transform.deserialize(d["transform"])
     return cls(center=tuple(0.0 for _ in range(cls._dim)), dimensions=d["dimensions"], transform=transform)
 
@@ -61,7 +61,7 @@ class Box(Serializable):
 
     @classmethod
     def from_vertices(
-        cls: Type[Self],
+        cls: type[Self],
         lower_left: tuple[cm, cm, cm] | np.ndarray,
         upper_right: tuple[cm, cm, cm] | np.ndarray,
         transform: Transform = identity,
@@ -84,7 +84,7 @@ class Box(Serializable):
         return cls(center, dimensions, transform)
 
     def serialize(self) -> tuple[str, dict[str, Any]]:
-        return self.ser_identifier, dict(dimensions=self.dimensions.tolist(), transform=self.transform_.serialize())
+        return self.ser_identifier, {"dimensions": self.dimensions.tolist(), "transform": self.transform_.serialize()}
 
     deserialize = classmethod(_deser)
 

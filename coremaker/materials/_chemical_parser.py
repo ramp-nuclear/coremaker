@@ -1,7 +1,7 @@
 """Module to create a pyparsing parser for chemical formulae."""
 
 from collections import defaultdict
-from typing import Sequence
+from collections.abc import Sequence
 
 from isotopes import Isotope
 from pyparsing import Forward, Group, OneOrMore, Optional, ParseResults, Suppress, Word, alphas, nums
@@ -98,4 +98,4 @@ def parse_chemical(s: str) -> dict[Isotope, int]:
         the chemical formula.
 
     """
-    return dict((Isotope.from_name(x), n) for x, n in _formula.parse_string(s).asList())
+    return {Isotope.from_name(x): n for x, n in _formula.parse_string(s).asList()}

@@ -1,7 +1,7 @@
 import math
+from collections.abc import Sequence
 from itertools import pairwise, product, repeat
 from pathlib import PurePath
-from typing import Sequence
 
 import numpy as np
 from cytoolz import first

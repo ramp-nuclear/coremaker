@@ -1,8 +1,8 @@
 """Utilities for surface objects"""
 
+from collections.abc import Iterable
 from functools import partial
 from itertools import product
-from typing import Iterable
 
 import numpy as np
 

@@ -1,8 +1,9 @@
 """A planar surface."""
 
 import math
+from collections.abc import Sequence
 from functools import lru_cache
-from typing import Any, Literal, Sequence, Type, TypeVar
+from typing import Any, Literal, TypeVar
 
 from scipy.optimize import linprog
 from scipy.spatial import ConvexHull, HalfspaceIntersection
@@ -81,7 +82,7 @@ class Plane(Serializable):
         return self.ser_identifier, {"coeffs": [*self.a, self.b]}
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         return cls(*d["coeffs"])
 
     def __hash__(self):

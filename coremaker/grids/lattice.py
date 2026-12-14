@@ -1,4 +1,5 @@
-from typing import Any, Callable, Type, TypeVar
+from collections.abc import Callable
+from typing import Any, TypeVar
 
 try:
     from typing import Self
@@ -50,7 +51,7 @@ class CartesianLattice(Lattice):
         }
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         mixture = deserialize_default(d["mixture"], supported=supported, default=ConcMixture)
         return cls(
             center=tuple(d["center"]),
@@ -114,7 +115,7 @@ class CartesianLattice(Lattice):
         shift[:-1] = 2 * np.array(index)[::-1] + 1 - self._shape
         dim3d = np.hstack((self.dimensions, [0.0]))
         # Safe because we know shift, dim3d are of length 3
-        return tuple((shift * dim3d / 2))  # type: ignore
+        return tuple(shift * dim3d / 2)  # type: ignore
 
     @property
     def geometry(self) -> Box | Rectangle:
@@ -154,7 +155,7 @@ def default_hexagonal_index_position(index: tuple[int, int]) -> tuple[float, flo
     index: Sequence of ints. Must be of length 2.
 
     """
-    return tuple((index[1] * np.sqrt(3) / 2, index[1] / 2 + index[0]))
+    return (index[1] * np.sqrt(3) / 2, index[1] / 2 + index[0])
 
 
 class HexagonalLattice(Lattice):
@@ -231,7 +232,7 @@ class HexagonalLattice(Lattice):
         }
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         mixture = deserialize_default(d["mixture"], supported=supported, default=ConcMixture)
         return cls(
             center=tuple(d["center"]),

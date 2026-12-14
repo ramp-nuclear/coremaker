@@ -1,6 +1,7 @@
 """Concrete implementation of the UnionGeometry Protocol."""
 
-from typing import Any, Iterable, Sequence, Type, TypeVar
+from collections.abc import Iterable, Sequence
+from typing import Any, TypeVar
 
 try:
     from typing import Self
@@ -18,10 +19,10 @@ from coremaker.transform import Transform
 
 def union_bounding_box(geometries: Sequence[Geometry]) -> Box:
     lower_left = np.min(
-        np.vstack(list(map(lambda x: x.bounding_box().center - x.bounding_box().dimensions / 2, geometries))), axis=0
+        np.vstack([x.bounding_box().center - x.bounding_box().dimensions / 2 for x in geometries]), axis=0
     )
     upper_right = np.max(
-        np.vstack(list(map(lambda x: x.bounding_box().center + x.bounding_box().dimensions / 2, geometries))), axis=0
+        np.vstack([x.bounding_box().center + x.bounding_box().dimensions / 2 for x in geometries]), axis=0
     )
     center = tuple((lower_left + upper_right) / 2)
     dimensions = tuple(upper_right - lower_left)
@@ -94,10 +95,10 @@ class ConcreteUnionGeometry(Serializable):
         return hash((self.volume, frozenset(self.geometries)))
 
     def serialize(self) -> tuple[str, dict[str, Any]]:
-        return self.ser_identifier, dict(geometries=[g.serialize() for g in self.geometries], volume=self.volume)
+        return self.ser_identifier, {"geometries": [g.serialize() for g in self.geometries], "volume": self.volume}
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         return cls(
             geometries=[deserialize_default(v, supported=supported) for v in d["geometries"]], volume=d["volume"]
         )

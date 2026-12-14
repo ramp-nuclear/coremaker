@@ -1,6 +1,7 @@
 """Protocol for isotopic mixtures as far as core creation cares."""
 
-from typing import Any, Container, Iterable, Sequence, Type, TypeVar
+from collections.abc import Container, Iterable, Sequence
+from typing import Any, TypeVar
 
 try:
     from typing import Self
@@ -26,7 +27,7 @@ class Mixture(MixtureProtocol):
     """
 
     ser_identifier = "Mixture"
-    __slots__ = ["isotopes", "temperature", "sab"]
+    __slots__ = ["isotopes", "sab", "temperature"]
 
     def __init__(
         self,
@@ -67,7 +68,7 @@ class Mixture(MixtureProtocol):
         }
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *_, **__) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *_, **__) -> Self:
         return cls(
             isotopes={Isotope.from_int_with_fallback(int(i)): v for i, v in d["isotopes"].items()},
             temperature=d["temperature"],
@@ -278,7 +279,7 @@ class Mixture(MixtureProtocol):
         ...                    rtol=1e-5), (cmpr, n)
 
         """
-        count = count or {key for key in other.keys() if isinstance(key, Isotope)}
+        count = count or {key for key in other if isinstance(key, Isotope)}
         new = cls(
             {key: value for key, value in other.items() if key in count},
             other.temperature,

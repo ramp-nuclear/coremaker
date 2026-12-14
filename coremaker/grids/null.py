@@ -1,4 +1,5 @@
-from typing import Iterable, Sequence, Type, TypeVar
+from collections.abc import Iterable, Sequence
+from typing import TypeVar
 
 try:
     from typing import Self
@@ -39,7 +40,7 @@ class NullGrid(Grid):
         return self.ser_identifier, {}
 
     @classmethod
-    def deserialize(cls: Type[Self], *_, **__) -> Self:
+    def deserialize(cls: type[Self], *_, **__) -> Self:
         return _null_grid
 
     def __eq__(self, other: Self) -> bool:

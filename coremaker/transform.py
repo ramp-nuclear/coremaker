@@ -1,6 +1,6 @@
 """Coordinate transformation object. Used for translation and rotation of other objects in 3D space."""
 
-from typing import Any, Tuple, TypeVar, Union
+from typing import Any, TypeVar, Union
 
 import numpy as np
 from scipy.sparse import csr_matrix
@@ -12,7 +12,7 @@ TOLERANCE = 10 ** (-PRECISION)
 
 _zvec = np.zeros(3, dtype=np.float64)
 _TransVec = TypeVar("_TransVec", bound=Union["Transform", np.ndarray])
-_Triplet = Tuple[float, float, float] | np.ndarray
+_Triplet = tuple[float, float, float] | np.ndarray
 
 
 class Transform:

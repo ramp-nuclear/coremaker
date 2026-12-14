@@ -3,9 +3,10 @@ representations
 
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from itertools import chain
-from typing import Any, ClassVar, Sequence, Type, TypeVar
+from typing import Any, ClassVar, TypeVar
 
 try:
     from typing import Self
@@ -75,7 +76,7 @@ class BareGeometry:
         return self.ser_identifier, {"surfaces": [s.serialize() for s in self._surfaces], "volume": self._volume}
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         # We assume the data given is actually made up of surfaces, so we can ignore the typing for surfaces
         return cls(
             tuple(deserialize_default(t, supported=supported) for t in d["surfaces"]),  # type: ignore

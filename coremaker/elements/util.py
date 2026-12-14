@@ -1,8 +1,8 @@
 """Utilities for elements."""
 
 import math
+from collections.abc import Generator, Iterable
 from pathlib import PurePath
-from typing import Generator, Iterable
 
 import numpy as np
 

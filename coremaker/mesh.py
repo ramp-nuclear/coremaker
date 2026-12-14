@@ -2,7 +2,7 @@
 Mesh objects, used for mesh based calculations
 """
 
-from typing import Type, TypeVar
+from typing import TypeVar
 
 from coremaker.elements.util import split
 
@@ -52,7 +52,7 @@ class CartesianMesh(Serializable):
 
     @classmethod
     def from_vertices(
-        cls: Type[Self],
+        cls: type[Self],
         lower_left: np.ndarray,
         upper_right: np.ndarray,
         resolution: tuple[cm, cm, cm],

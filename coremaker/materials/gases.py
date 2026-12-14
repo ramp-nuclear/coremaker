@@ -1,6 +1,6 @@
 """Gaseous mixtures."""
 
-from typing import Iterable
+from collections.abc import Iterable
 
 from isotopes import ZAID
 from scipy.constants import Boltzmann as kb

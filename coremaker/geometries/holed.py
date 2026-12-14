@@ -1,11 +1,15 @@
 """A concrete implementation of the holed geometry protocol"""
 
-from typing import Any, Sequence, Type, TypeVar
+from collections.abc import Sequence
+from typing import Any, TypeVar
 
 try:
     from typing import Self
 except ImportError:
     Self = TypeVar("Self")
+
+import functools
+import operator
 
 from ramp_core.serializable import Serializable, deserialize_default
 
@@ -18,7 +22,7 @@ class ConcreteHoledGeometry(Serializable):
     """A geometry that is defined with some surfaces excluded."""
 
     ser_identifier = "HoledGeometry"
-    __slots__ = ["inclusive", "internal_exclusives", "external_exclusives", "exclusives"]
+    __slots__ = ["exclusives", "external_exclusives", "inclusive", "internal_exclusives"]
 
     def __init__(
         self, inclusive: Geometry, internal_exclusives: Sequence[Geometry], external_exclusives: Sequence[Geometry] = ()
@@ -51,7 +55,7 @@ class ConcreteHoledGeometry(Serializable):
     @property
     def surfaces(self) -> list[Surface]:
         """Return a list of all surfaces, exclusive or inclusive."""
-        return list(self.inclusive.surfaces) + sum((list(g.surfaces) for g in self.exclusives), [])
+        return list(self.inclusive.surfaces) + functools.reduce(operator.iadd, (list(g.surfaces) for g in self.exclusives), [])
 
     def __repr__(self) -> str:
         return f"HoledGeometry({self.inclusive}, {self.exclusives})"
@@ -82,15 +86,15 @@ class ConcreteHoledGeometry(Serializable):
         }
 
     def serialize(self) -> tuple[str, dict[str, Any]]:
-        data = dict(
-            inclusive=self.inclusive.serialize(),
-            internal_exclusives=[g.serialize() for g in self.internal_exclusives],
-            external_exclusives=[g.serialize() for g in self.external_exclusives],
-        )
+        data = {
+            "inclusive": self.inclusive.serialize(),
+            "internal_exclusives": [g.serialize() for g in self.internal_exclusives],
+            "external_exclusives": [g.serialize() for g in self.external_exclusives],
+        }
         return self.ser_identifier, data
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         inclusive = deserialize_default(d["inclusive"], supported=supported)
         internal = [deserialize_default(v, supported=supported) for v in d["internal_exclusives"]]
         external = [deserialize_default(v, supported=supported) for v in d["external_exclusives"]]
