@@ -57,6 +57,7 @@ templates_path = ["_templates"]
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
 exclude_patterns = []
+suppress_warnings = ["ref.python"]
 myst_enable_extensions = ["html_image"]
 myst_fence_as_directive = ["mermaid"]
 

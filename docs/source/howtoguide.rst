@@ -132,8 +132,8 @@ When they are available, we will probably remember to reference them here.
 
 .. TODO! Try to remember to put links to OPAL when it is up and running.
 
-Core Specification
-==================
+Complete Core Specification
+===========================
 Full core specification examples can be found in the :doc:`Core Examples` notebook.
 
 

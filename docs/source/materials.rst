@@ -19,8 +19,8 @@ Gases
 .. automodule:: coremaker.materials.gases
     :members:
 
-Utilities
----------
+Material Utilities
+------------------
 
 .. automodule:: coremaker.materials.util
     :members:
