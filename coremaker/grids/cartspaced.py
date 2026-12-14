@@ -1,17 +1,11 @@
 from collections.abc import Iterable, Sequence
 from itertools import pairwise, product
-from typing import Any, TypeVar
-
-from ramp_core.serializable import Serializable, deserialize_default
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Any, Self
 
 import numpy as np
 from more_itertools import prepend
 from numpy import append
+from ramp_core.serializable import Serializable, deserialize_default
 
 from coremaker.grids.cartgrid import CartesianGrid, alphabet, cartesian_sites
 from coremaker.grids.lattice import CartesianLattice

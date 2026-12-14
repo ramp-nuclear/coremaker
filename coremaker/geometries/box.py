@@ -1,12 +1,7 @@
 """A basic 3D box shape."""
 
 import itertools as it
-from typing import Any, TypeVar, Union
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Any, Self, TypeVar, Union
 
 import numpy as np
 from ramp_core.serializable import Serializable

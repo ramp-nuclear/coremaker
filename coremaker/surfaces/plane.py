@@ -3,19 +3,13 @@
 import math
 from collections.abc import Sequence
 from functools import lru_cache
-from typing import Any, Literal, TypeVar
-
-from scipy.optimize import linprog
-from scipy.spatial import ConvexHull, HalfspaceIntersection
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Any, Literal, Self
 
 import numpy as np
 from ramp_core.serializable import Serializable
 from scipy.linalg import norm
+from scipy.optimize import linprog
+from scipy.spatial import ConvexHull, HalfspaceIntersection
 
 from coremaker.protocols.surface import Surface
 from coremaker.transform import Transform

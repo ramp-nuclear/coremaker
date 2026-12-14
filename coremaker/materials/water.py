@@ -10,7 +10,7 @@ the DRAGON code.
 # noinspection NonAsciiCharacters
 from collections.abc import Callable, Iterable
 from itertools import chain
-from typing import Optional, TypeVar
+from typing import TypeVar
 
 import numpy as np
 from cytoolz import unique
@@ -21,7 +21,7 @@ from scipy.interpolate import interp1d
 from coremaker.materials.mixture import Mixture
 from coremaker.protocols.mixture import Chemical
 
-SabTables = Optional[Iterable[Chemical]]
+SabTables = Iterable[Chemical] | None
 
 __all__ = ["make_heavy_water", "make_light_water", "make_water"]
 

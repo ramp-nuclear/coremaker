@@ -106,7 +106,7 @@ def test_transform_on_sphere_only_changes_center(s: Sphere, t: Transform):
 
 @given(st.one_of(planes, cylinders, spheres))
 def test_double_neg_surface_is_surface(s):
-    assert -(-s) == s
+    assert -(-s) == s  # noqa: B002  because this isn't a decrement mistake
 
 
 @pytest.mark.parametrize(

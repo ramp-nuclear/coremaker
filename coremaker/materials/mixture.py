@@ -1,12 +1,7 @@
 """Protocol for isotopic mixtures as far as core creation cares."""
 
-from collections.abc import Container, Iterable, Sequence
-from typing import Any, TypeVar
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from collections.abc import Container, Iterable, Iterator, Sequence
+from typing import Any, Self
 
 import numpy as np
 from isotopes import ZAID, Isotope, avogadro
@@ -320,7 +315,7 @@ class Mixture(MixtureProtocol):
 
         return iso in self.isotopes or iso in self.expand(self).isotopes
 
-    def __iter__(self) -> Iterable[ZAID]:
+    def __iter__(self) -> Iterator[ZAID]:
         yield from self.isotopes
 
     def keys(self) -> Iterable[ZAID]:

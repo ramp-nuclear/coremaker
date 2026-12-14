@@ -1,10 +1,5 @@
 from collections.abc import Callable
-from typing import Any, TypeVar
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Any, Self
 
 import numpy as np
 from ramp_core.serializable import Serializable, deserialize_default

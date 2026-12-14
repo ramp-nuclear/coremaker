@@ -1,10 +1,5 @@
 from collections.abc import Iterable, Sequence
-from typing import TypeVar
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Self
 
 from coremaker.protocols.element import Element
 from coremaker.protocols.grid import Grid, Lattice, Site

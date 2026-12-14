@@ -46,7 +46,7 @@ class Transform:
     def __init__(
         self,
         translation: _Triplet = _zvec,
-        rotation: np.ndarray = np.eye(3, dtype=bool),
+        rotation: np.ndarray = None,
         sparse: bool = False,
         dtype=float,
     ):
@@ -64,6 +64,7 @@ class Transform:
         dtype: DTypeLike
             The dtype to save the matrix as.
         """
+        rotation = np.eye(3, dtype=bool) if rotation is None else rotation
         mat = np.empty((4, 4), dtype=dtype)
         mat[:-1, :-1] = rotation
         mat[:-1, -1] = translation if isinstance(translation, np.ndarray) else np.array(translation, dtype=dtype)
@@ -137,7 +138,7 @@ class Transform:
     def from_rotation(
         cls,
         translation: _Triplet = _zvec,
-        rotation: Rotation = Rotation.from_rotvec([0.0, 0.0, 0.0]),
+        rotation: Rotation = Rotation.from_rotvec([0.0, 0.0, 0.0]),  # noqa: B008, used as immutable
         sparse: bool = True,
         dtype=np.float32,
     ) -> "Transform":

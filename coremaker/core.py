@@ -26,12 +26,7 @@ path within the element at the site to the component.
 
 from collections.abc import Iterable
 from pathlib import PurePath
-from typing import Any, TypeVar
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Any, Self
 
 from ramp_core.serializable import Serializable, deserialize_default
 

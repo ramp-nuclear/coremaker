@@ -4,14 +4,9 @@ import operator
 from collections.abc import Iterable
 from itertools import product
 from string import ascii_uppercase
-from typing import Any, TypeVar
+from typing import Any, Self
 
 from ramp_core.serializable import Serializable, deserialize_default
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
 
 from coremaker.grids.lattice import CartesianLattice
 from coremaker.grids.util import deserialize_contents, serialize_contents

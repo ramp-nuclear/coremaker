@@ -25,9 +25,10 @@ def _framebox(
     frame_name: PurePath,
     frame_resolution: tuple[cm, cm, cm] = (math.inf, math.inf, math.inf),
     frame_mixture: Mixture,
-    picture_translation: np.ndarray = np.array((0.0, 0.0, 0.0)),
+    picture_translation: np.ndarray = None,
     transform: Transform = identity,
 ) -> Tree:
+    picture_translation = np.zeros(3, dtype=3) if picture_translation is None else picture_translation
     element = Tree()
     element.nodes[frame_name] = Node(Box(ORIGIN, tuple(frame_dimensions)), transform=transform)
     element.graft(picture, frame_name, ChildType.inclusive)

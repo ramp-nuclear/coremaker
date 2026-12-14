@@ -62,16 +62,10 @@ from collections.abc import Iterable, Sequence
 from enum import Enum, auto
 from itertools import chain, product
 from pathlib import Path, PurePath
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 import matplotlib.pyplot as plt
 import networkx as nx
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
-
 from ramp_core.serializable import Serializable, deserialize_default
 
 from coremaker.component import ConcreteComponent
@@ -313,10 +307,10 @@ class Tree(Serializable):
 
         """
         yield path
-        for path, _ in chain(
+        for p, _ in chain(
             self.exclusive.get(path, ()), self.inclusive.get(path, ()), self.external_exclusive.get(path, ())
         ):
-            yield from self.lineage_walk(path)
+            yield from self.lineage_walk(p)
 
     def rename(self, oldpath: PurePath, newpath: PurePath) -> None:
         """Rename a path to a node.

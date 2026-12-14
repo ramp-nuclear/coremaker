@@ -1,15 +1,9 @@
 """A concrete implementation of the holed geometry protocol"""
 
-from collections.abc import Sequence
-from typing import Any, TypeVar
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
-
 import functools
 import operator
+from collections.abc import Sequence
+from typing import Any, Self
 
 from ramp_core.serializable import Serializable, deserialize_default
 

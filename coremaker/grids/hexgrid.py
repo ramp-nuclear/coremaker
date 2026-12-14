@@ -1,12 +1,7 @@
 from collections.abc import Callable, Iterable, Sequence
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from ramp_core.serializable import Serializable, deserialize_default
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
 
 from coremaker.grids.cartgrid import alphabet, cartesian_sites
 from coremaker.grids.lattice import HexagonalLattice

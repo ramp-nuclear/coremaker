@@ -1,12 +1,7 @@
 """Concrete implementation of the UnionGeometry Protocol."""
 
 from collections.abc import Iterable, Sequence
-from typing import Any, TypeVar
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Any, Self
 
 import numpy as np
 from ramp_core.serializable import Serializable, deserialize_default
