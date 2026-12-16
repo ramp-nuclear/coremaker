@@ -32,7 +32,7 @@ class Cylinder(Serializable):
     """
 
     ser_identifier = "SurfCyl"
-    __slots__ = ["center", "radius", "axis", "inside"]
+    __slots__ = ["axis", "center", "inside", "radius"]
 
     def __init__(self, center: tuple[cm, cm, cm], radius: cm, axis: tuple[float, float, float], *, inside: bool):
         """

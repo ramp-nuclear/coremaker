@@ -1,4 +1,4 @@
-from typing import Any, Self, Type
+from typing import Any, Self
 
 import numpy as np
 from ramp_core.serializable import Serializable, deserialize_default
@@ -18,7 +18,7 @@ class TriPrism(Serializable):
     """Represent a triangular prism"""
 
     ser_identifier = "TriPrism"
-    __slots__ = ("sides", "height", "center")
+    __slots__ = ("center", "height", "sides")
 
     def __init__(
         self,
@@ -51,7 +51,7 @@ class TriPrism(Serializable):
         }
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         sides = tuple(deserialize_default(t, supported=supported) for t in d["sides"])
         return cls(sides, d["height"], tuple(d["center"]))
 

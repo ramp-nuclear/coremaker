@@ -5,7 +5,7 @@ we have conveniently supplied a number of Protocols that you should rely on. If 
 rely only on these protocols, you will likely be compatible with other packages in the
 ecosystem. Some packages, such as transport code adapters, would require more than just
 these general protocols, because they care about concrete implementation details. In
-that case, see :ref:`Geometries`.
+that case, see :ref:`Geometry Protocols`.
 
 .. toctree::
    :maxdepth: 2

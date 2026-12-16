@@ -1,7 +1,7 @@
 """Fuels made out of multiple components arranged alongside one another."""
 
+from collections.abc import Callable, Iterable
 from pathlib import PurePath
-from typing import Callable, Iterable
 
 from coremaker.geometries.infinite import infiniteGeometry
 from coremaker.materials import Mixture

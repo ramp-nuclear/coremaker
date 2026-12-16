@@ -1,7 +1,8 @@
 """The Protocol that defines what a grid has to do to be a grid."""
 
 from abc import abstractmethod
-from typing import Hashable, Iterable, Protocol, Sequence, runtime_checkable
+from collections.abc import Hashable, Iterable, Sequence
+from typing import Protocol, runtime_checkable
 
 import numpy as np
 from ramp_core.serializable import Serializable
@@ -11,7 +12,7 @@ from coremaker.protocols.geometry import Geometry
 from coremaker.protocols.mixture import Mixture
 from coremaker.protocols.node import NodeLike
 
-__all__ = ["Lattice", "Grid", "Site"]
+__all__ = ["Grid", "Lattice", "Site"]
 
 
 Site = str

@@ -1,4 +1,5 @@
-from typing import Hashable, Protocol
+from collections.abc import Hashable
+from typing import Protocol
 
 from coremaker.protocols.geometry import Geometry, HoledGeometry, UnionGeometry
 from coremaker.protocols.mixture import Mixture

@@ -1,7 +1,8 @@
 """The general protocol other packages should rely on when dealing with a Core."""
 
+from collections.abc import Iterable, MutableMapping, Sequence
 from pathlib import PurePath
-from typing import Iterable, MutableMapping, Protocol, Sequence
+from typing import Protocol
 
 from ramp_core.serializable import Serializable
 

@@ -4,12 +4,13 @@ How-To Guide
 This part of the documentation deals with how users expect to use this package.
 
 When using this package directly, the common reason is for construction of core
-elements or a core object itself. We can divide these operations into three
+elements or a core object itself. We can divide these operations into four
 common routines:
 
 #. Material mixture specification
 #. Element construction through composition
 #. Assembling a core from elements and lattices
+#. Saving and loading objects to and from files
 
 In this part of the guide we will cover the different parts of the code you will
 be interested in during you work in these routines, and link to examples for each
@@ -131,9 +132,123 @@ When they are available, we will probably remember to reference them here.
 
 .. TODO! Try to remember to put links to OPAL when it is up and running.
 
-Core Specification
-==================
-Full core specification examples can be found in :doc:`Core Examples` notebook.
+Complete Core Specification
+===========================
+Full core specification examples can be found in the :doc:`Core Examples` notebook.
+
+
+*****************
+Reading a Core
+*****************
+Once a core has been built (or loaded from a file), downstream tools — such as
+visualisers and adapters to neutron-transport codes — need to query it.
+The main entry points on :class:`~coremaker.core.Core` are described below.
+
+Iterating all nodes
+===================
+:attr:`~coremaker.protocols.core.Core.nodes` yields every ``(path, node)``
+pair in the core, covering both the central tree and every element placed
+in the grid::
+
+    for path, node in core.nodes:
+        print(path, node.geometry, node.mixture)
+
+For targeted access to a single node by its path, use
+:meth:`~coremaker.core.Core.__getitem__`::
+
+    from pathlib import PurePath
+    node = core[PurePath("A1/fuel_pin/pellet")]
+
+Getting components ready for rendering
+=======================================
+A *component* is the basic unit that downstream codes consume: a fully defined 
+geometry paired with a homogeneous material.
+:attr:`~coremaker.protocols.core.Core.named_components` yields
+``(path, component)`` pairs for every such region in the core::
+
+    for path, component in core.named_components:
+        print(path, component.geometry, component.mixture)
+
+Tree structures that have exclusive children are rendered into holed geometries,
+where each resulting component 
+
+Spatial positioning: transforms and absolute geometries
+=======================================================
+Every node has a position in the core.
+:meth:`~coremaker.protocols.core.Core.transform_of` returns the absolute
+:class:`~coremaker.transform.Transform` mapping the node's local frame to
+the global frame::
+
+    from pathlib import PurePath
+    transform = core.transform_of(PurePath("A1/fuel_pin/pellet")
+    print(transform.matrix)
+
+When only the geometry expressed in the global frame is needed, use
+:meth:`~coremaker.protocols.core.Core.geometry_of` directly::
+
+    geometry = core.geometry_of(PurePath("A1/fuel_pin/pellet")
+
+Iterating lattice sites
+========================
+:meth:`~coremaker.protocols.core.Core.lattices` yields a
+``(path, transform, lattice)`` triplet for each lattice in the grid.
+The transform gives the lattice's position in the global frame, and the
+lattice object provides pitch, shape, and per-site positions::
+
+    for path, transform, lattice in core.lattices():
+        print(path, transform.matrix)
+        # lattice.center(index) gives each site's offset in the lattice frame
+
+
+**********************
+Saving and Loading
+**********************
+All objects in this package — mixtures, trees, grids, and cores — can be
+serialized to JSON and loaded back faithfully. This is useful for persisting
+work between sessions, sharing models with colleagues, and loading models into
+downstream tools such as a GUI.
+
+Serialization is handled by the :class:`~ramp_core.RampJSONEncoder` and
+:class:`~ramp_core.RampJSONDecoder` classes from the ``ramp-core`` package.
+Before decoding, the decoder must be told which types it is allowed to
+reconstruct. The :data:`coremaker.jsonable` set contains every supported type
+in this package::
+
+    from ramp_core import RampJSONDecoder
+    from coremaker import jsonable
+
+    RampJSONDecoder.supported = {cls.ser_identifier: cls for cls in jsonable}
+
+This setup only needs to happen once per Python session, typically at the top
+of a script.
+
+Saving an object
+================
+Pass ``cls=RampJSONEncoder`` to :func:`json.dumps` (or :func:`json.dump` for
+file objects)::
+
+    import json
+    from ramp_core import RampJSONEncoder
+
+    with open("my_core.json", "w") as f:
+        json.dump(core, f, cls=RampJSONEncoder)
+
+This works for any object in :data:`~coremaker.jsonable`, not just
+:class:`~coremaker.core.Core` — mixtures, trees, and grids can be saved the
+same way.
+
+Loading an object
+=================
+Pass ``cls=RampJSONDecoder`` to :func:`json.loads` (or :func:`json.load`)::
+
+    import json
+    from ramp_core import RampJSONDecoder
+
+    with open("my_core.json") as f:
+        core = json.load(f, cls=RampJSONDecoder)
+
+The returned object has the same type and value as the original. No manual
+type annotation is needed; the decoder uses the type tag embedded in the file.
 
 
 .. _PNNL compendium: https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev2.pdf

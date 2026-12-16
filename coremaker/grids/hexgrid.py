@@ -1,11 +1,7 @@
-from typing import Any, Callable, Iterable, Sequence, Type, TypeVar
+from collections.abc import Callable, Iterable, Sequence
+from typing import Any, Self, TypeVar
 
 from ramp_core.serializable import Serializable, deserialize_default
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
 
 from coremaker.grids.cartgrid import alphabet, cartesian_sites
 from coremaker.grids.lattice import HexagonalLattice
@@ -20,7 +16,7 @@ _default_suffixes = tuple(str(i) for i in range(1, len(alphabet) + 1))
 
 
 def default_serial_to_lattice_index(site_index: Coords, shape: tuple[int, int]) -> tuple[int, int]:
-    site_pos = tuple((site_index[0] - shape[0] // 2, int(site_index[1] - shape[1] // 2)))
+    site_pos = (site_index[0] - shape[0] // 2, int(site_index[1] - shape[1] // 2))
     return site_pos
 
 
@@ -109,7 +105,7 @@ class HexagonalGrid(Grid):
 
     @classmethod
     def from_lattice(
-        cls: Type[Self],
+        cls: type[Self],
         contents: dict[Site, Element],
         lattice: HexagonalLattice,
         prefix_indexing: Sequence[str] = alphabet,
@@ -146,20 +142,20 @@ class HexagonalGrid(Grid):
 
     def serialize(self) -> tuple[str, dict[str, Any]]:
         serial_indices = [self._serial_index(site) for site in self.sites()]
-        return self.ser_identifier, dict(
-            contents=serialize_contents(self.contents),
-            lattice=self.lattice.serialize(),
-            prefix_indexing=list(self.prefix_indexing),
-            suffix_indexing=list(self.suffix_indexing),
-            name_partition={site: list(self._site_name_partition(site)) for site in self.sites()},
-            serial_index=[
+        return self.ser_identifier, {
+            "contents": serialize_contents(self.contents),
+            "lattice": self.lattice.serialize(),
+            "prefix_indexing": list(self.prefix_indexing),
+            "suffix_indexing": list(self.suffix_indexing),
+            "name_partition": {site: list(self._site_name_partition(site)) for site in self.sites()},
+            "serial_index": [
                 [list(index), list(self._serial_to_lattice_index(index, self.lattice.shape))]
                 for index in serial_indices
             ],
-        )
+        }
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         lattice = deserialize_default(d["lattice"], supported=supported, default=HexagonalLattice)
         name_partition = {site: tuple(result) for site, result in d["name_partition"].items()}
         serial = {tuple(ser_index): tuple(lat_index) for ser_index, lat_index in d["serial_index"]}

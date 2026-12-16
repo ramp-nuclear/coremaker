@@ -8,7 +8,8 @@ It is still best to make those specific assumptions as local as possible, so new
 
 """
 
-from typing import Hashable, Protocol
+from collections.abc import Hashable
+from typing import Protocol
 
 from ramp_core.serializable import Serializable
 

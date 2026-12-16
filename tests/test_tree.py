@@ -64,7 +64,7 @@ example_frame = ExcludeFrame(
 
 
 def test_graft_computes_with_plane_intersection_by_example():
-    t, tcopy = (deepcopy(example_frame) for _ in range(2))
+    t, _tcopy = (deepcopy(example_frame) for _ in range(2))
     t2 = BoxTree((5.0, 5.0, 5.0), al1050, PurePath("super"))
     t3 = deepcopy(t)
     t4 = deepcopy(t2)

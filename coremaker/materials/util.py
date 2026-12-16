@@ -1,6 +1,7 @@
 """Utilities for common materials"""
 
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 from coremaker.materials._chemical_parser import parse_chemical
 
@@ -13,7 +14,7 @@ def cumulative_dict(args: Iterable[tuple[Any, float]], **kwargs: float) -> dict[
 
     The parameters follow the typing of a dictionary whose values are floats.
     """
-    d = dict()
+    d = {}
     for key, v in args:
         d[key] = v + d.get(key, 0.0)
     for key, v in kwargs.items():

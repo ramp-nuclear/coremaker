@@ -2,20 +2,14 @@
 Mesh objects, used for mesh based calculations
 """
 
-from typing import Type, TypeVar
-
-from coremaker.elements.util import split
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Self
 
 import numpy as np
 from more_itertools import is_sorted
 from numpy.typing import ArrayLike
 from ramp_core.serializable import Serializable
 
+from coremaker.elements.util import split
 from coremaker.units import cm
 
 
@@ -52,7 +46,7 @@ class CartesianMesh(Serializable):
 
     @classmethod
     def from_vertices(
-        cls: Type[Self],
+        cls: type[Self],
         lower_left: np.ndarray,
         upper_right: np.ndarray,
         resolution: tuple[cm, cm, cm],

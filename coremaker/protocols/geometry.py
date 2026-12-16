@@ -5,7 +5,8 @@ it is best if they can avoid knowing about specific geometries and just use thes
 protocols.
 """
 
-from typing import Hashable, Protocol, Sequence, runtime_checkable
+from collections.abc import Hashable, Sequence
+from typing import Protocol, runtime_checkable
 
 from ramp_core.serializable import Serializable
 

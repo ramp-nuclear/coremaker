@@ -17,7 +17,7 @@ class Sphere(Serializable):
     To understand most methods, see the :class:`~coremaker.protocols.surface.Surface` protocol.
     """
 
-    __slots__ = ["center", "radius", "inside"]
+    __slots__ = ["center", "inside", "radius"]
     ser_identifier = "SurfSphere"
 
     def __init__(self, center: tuple[cm, cm, cm], radius: cm, *, inside: bool):
