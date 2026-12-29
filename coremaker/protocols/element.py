@@ -4,8 +4,9 @@ have to deal with.
 
 """
 
+from collections.abc import Iterable
 from pathlib import PurePath
-from typing import Iterable, Protocol, Tuple
+from typing import Protocol
 
 from ramp_core.serializable import Serializable
 
@@ -14,7 +15,7 @@ from coremaker.protocols.geometry import Geometry
 from coremaker.protocols.node import NodeLike
 from coremaker.transform import Transform, identity
 
-PathComp = Tuple[PurePath, Component]
+PathComp = tuple[PurePath, Component]
 
 
 class Element(Serializable, Protocol):

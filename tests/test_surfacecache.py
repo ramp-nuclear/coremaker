@@ -9,7 +9,7 @@ from coremaker.surfaces.surfacecache import SurfaceCache
 @given(st.one_of(cylinders, spheres, planes), st.one_of(cylinders, spheres, planes))
 def test_surface_cache_detect_isclose(s1, s2):
     cache = SurfaceCache(lambda x: 0)
-    ind, s = cache.find_surface(s1, 0)
+    ind, _s = cache.find_surface(s1, 0)
     assert ind in (1, -1)
     if s1.isclose(s2):
         assert cache.find_surface(s2, 0)[0] == ind

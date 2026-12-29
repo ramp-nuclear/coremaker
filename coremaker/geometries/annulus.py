@@ -17,7 +17,7 @@ from coremaker.units import cm
 class Annulus(Serializable):
     """A finite annulus geometry."""
 
-    __slots__ = ("center", "inner_radius", "outer_radius", "length", "axis")
+    __slots__ = ("axis", "center", "inner_radius", "length", "outer_radius")
 
     ser_identifier = "Annulus"
 

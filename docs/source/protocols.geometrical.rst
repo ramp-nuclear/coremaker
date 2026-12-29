@@ -11,8 +11,8 @@ Surfaces
    :members:
    :special-members: +__eq__, __neg__
 
-Geometries
-----------
+Geometry Protocols
+------------------
 .. automodule:: coremaker.protocols.geometry
    :members:
 

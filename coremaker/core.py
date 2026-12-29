@@ -24,13 +24,9 @@ path within the element at the site to the component.
 
 """
 
+from collections.abc import Iterable
 from pathlib import PurePath
-from typing import Any, Iterable, Optional, Type, TypeVar
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Any, Self
 
 from ramp_core.serializable import Serializable, deserialize_default
 
@@ -51,7 +47,7 @@ class Core(CoreProtocol):
 
     ser_identifier = "Core"
 
-    def __init__(self, grid: Grid, aliases: AliasMap, tree: Tree, outer_geometry: Optional[Geometry] = None):
+    def __init__(self, grid: Grid, aliases: AliasMap, tree: Tree, outer_geometry: Geometry | None = None):
         """Initialization.
 
         See Also
@@ -95,7 +91,7 @@ class Core(CoreProtocol):
         }
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         grid = deserialize_default(d["grid"], supported=supported)
         tree = deserialize_default(d["tree"], supported=supported, default=Tree)
         geom = (

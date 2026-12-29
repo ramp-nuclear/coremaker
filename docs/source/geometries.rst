@@ -67,8 +67,8 @@ Unions
     :members:
 
 
-Utilities
----------
+Geometry Utilities
+------------------
 
 .. automodule:: coremaker.geometries.utils
     :members:

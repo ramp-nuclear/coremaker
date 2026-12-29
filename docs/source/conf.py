@@ -57,6 +57,7 @@ templates_path = ["_templates"]
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
 exclude_patterns = []
+suppress_warnings = ["ref.python"]
 myst_enable_extensions = ["html_image"]
 myst_fence_as_directive = ["mermaid"]
 
@@ -66,21 +67,21 @@ myst_fence_as_directive = ["mermaid"]
 # a list of builtin themes.
 #
 html_theme = "sphinx_rtd_theme"
-html_theme_options = dict(
-    navigation_with_keys=True,
+html_theme_options = {
+    "navigation_with_keys": True,
     # canonical_url=,
     # analytics_id=,
-    collapse_navigation=True,
-    sticky_navigation=True,
-    navigation_depth=4,
-    includehidden=True,
+    "collapse_navigation": True,
+    "sticky_navigation": True,
+    "navigation_depth": 4,
+    "includehidden": True,
     # titles_only=,
-    logo_only=True,
-    version_selector=True,
-    prev_next_buttons_location="bottom",
-    style_external_links=False,
+    "logo_only": True,
+    "version_selector": True,
+    "prev_next_buttons_location": "bottom",
+    "style_external_links": False,
     # style_nav_header_background=,
-)
+}
 add_module_names = False
 html_show_copyright = False
 html_show_sphinx = False

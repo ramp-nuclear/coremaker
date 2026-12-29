@@ -7,8 +7,9 @@ is general enough for all known use cases.
 
 """
 
+from collections.abc import Hashable, Sequence
 from enum import Enum, auto
-from typing import Hashable, Protocol, Sequence
+from typing import Protocol
 
 import numpy as np
 from isotopes import ZAID, Isotope

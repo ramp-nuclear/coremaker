@@ -41,6 +41,7 @@ which is hopefully online as well now.
 
    howtoguide
    examples
+   explanation
    protocols
    reference
    tests

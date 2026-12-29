@@ -1,16 +1,11 @@
+from collections.abc import Iterable, Sequence
 from itertools import pairwise, product
-from typing import Any, Iterable, Sequence, Type, TypeVar
-
-from ramp_core.serializable import Serializable, deserialize_default
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Any, Self
 
 import numpy as np
 from more_itertools import prepend
 from numpy import append
+from ramp_core.serializable import Serializable, deserialize_default
 
 from coremaker.grids.cartgrid import CartesianGrid, alphabet, cartesian_sites
 from coremaker.grids.lattice import CartesianLattice
@@ -76,7 +71,7 @@ class SpacedGrid(Grid):
 
     @classmethod
     def from_lattices(
-        cls: Type[Self],
+        cls: type[Self],
         shape: tuple[int, int],
         space_dx: cm,
         space_dy: cm,
@@ -117,7 +112,7 @@ class SpacedGrid(Grid):
         }
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         shape = tuple(d["shape"])
         contents = deserialize_contents(d["contents"], supported=supported)
         lattices = tuple(deserialize_default(v, supported=supported, default=CartesianLattice) for v in d["lattices"])
@@ -284,7 +279,7 @@ class GeneralSpacedGrid(Grid):
 
     @classmethod
     def from_lattices(
-        cls: Type[Self],
+        cls: type[Self],
         shape: tuple[int, int],
         holes_x: Sequence[int],
         holes_y: Sequence[int],
@@ -327,18 +322,18 @@ class GeneralSpacedGrid(Grid):
         return obj
 
     def serialize(self) -> tuple[str, dict[str, Any]]:
-        return self.ser_identifier, dict(
-            shape=list(self.shape),
-            holes_x=list(self.holes_x),
-            holes_y=list(self.holes_y),
-            holes_dx=list(self.spaces_dx),
-            holes_dy=list(self.spaces_dy),
-            contents=serialize_contents(self.contents),
-            lattices=[lat.serialize() for lat in self.lattices],
-        )
+        return self.ser_identifier, {
+            "shape": list(self.shape),
+            "holes_x": list(self.holes_x),
+            "holes_y": list(self.holes_y),
+            "holes_dx": list(self.spaces_dx),
+            "holes_dy": list(self.spaces_dy),
+            "contents": serialize_contents(self.contents),
+            "lattices": [lat.serialize() for lat in self.lattices],
+        }
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         shape = tuple(d["shape"])
         contents = deserialize_contents(d["contents"], supported=supported)
         lattices = [deserialize_default(v, supported=supported, default=CartesianLattice) for v in d["lattices"]]
@@ -390,8 +385,7 @@ class GeneralSpacedGrid(Grid):
         ):
             if y0 <= i < y1 and x0 <= j < x1:
                 return self._lattices[lat], (i - y0, j - x0)
-        else:
-            raise KeyError(f"Could not find site index for site {Site}")
+        raise KeyError(f"Could not find site index for site {Site}")
 
     site_index.__doc__ = Grid.__doc__
 

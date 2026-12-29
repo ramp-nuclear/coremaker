@@ -1,9 +1,5 @@
-from typing import Iterable, Sequence, Type, TypeVar
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from collections.abc import Iterable, Sequence
+from typing import Self
 
 from coremaker.protocols.element import Element
 from coremaker.protocols.grid import Grid, Lattice, Site
@@ -39,7 +35,7 @@ class NullGrid(Grid):
         return self.ser_identifier, {}
 
     @classmethod
-    def deserialize(cls: Type[Self], *_, **__) -> Self:
+    def deserialize(cls: type[Self], *_, **__) -> Self:
         return _null_grid
 
     def __eq__(self, other: Self) -> bool:

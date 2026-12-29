@@ -1,4 +1,4 @@
-from typing import Any, Type
+from typing import Any
 
 from ramp_core.serializable import Serializable, deserialize_default
 
@@ -13,7 +13,7 @@ def serialize_contents(d: dict[Site, Element]) -> dict[Site, tuple[str, dict[str
 
 
 def deserialize_contents(
-    d: dict[Site, tuple[str, dict[str, Any]]], supported: dict[str, Type[Serializable]]
+    d: dict[Site, tuple[str, dict[str, Any]]], supported: dict[str, type[Serializable]]
 ) -> dict[Site, Element]:
     """Deserialize a dictionary of grid contents
 

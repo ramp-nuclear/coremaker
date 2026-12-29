@@ -16,7 +16,7 @@ class HexPrism(Serializable):
     """Represent a hexagonal prism"""
 
     ser_identifier = "HexPrism"
-    __slots__ = ("center", "pitch", "height")
+    __slots__ = ("center", "height", "pitch")
 
     def __init__(self, center: tuple[cm, cm, cm], pitch: float, height: float):
         """

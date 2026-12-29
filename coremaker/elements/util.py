@@ -1,8 +1,8 @@
 """Utilities for elements."""
 
 import math
+from collections.abc import Generator, Iterable
 from pathlib import PurePath
-from typing import Generator, Iterable
 
 import numpy as np
 
@@ -53,7 +53,10 @@ def split(dimensions: Iterable[float], resolution: Iterable[float]) -> Generator
     return (int(d / r) + 1 for d, r in zip(dimensions, resolution))
 
 
-def symmetric_spacing(points: int, step_vector: np.ndarray, origin: np.ndarray = np.zeros(3)) -> list[np.ndarray]:
+def symmetric_spacing(points: int, 
+                      step_vector: np.ndarray, 
+                      origin: np.ndarray = np.zeros(3)  # noqa: B008, This is used as immutable
+                      ) -> list[np.ndarray]:
     # noinspection PyShadowingNames
     """Symmetrically positioned and evenly spaced locations around the origin.
 

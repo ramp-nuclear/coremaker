@@ -11,14 +11,14 @@ These objects are concrete implementations of those found in :ref:`Element`.
 .. automodule:: coremaker.tree
     :members:
 
-Boxes
------
+Box Elements
+------------
 
 .. automodule:: coremaker.elements.box
     :members:
 
-Cylinders
----------
+Cylinder Elements
+-----------------
 
 .. automodule:: coremaker.elements.cylindrically_symmetric
     :members:

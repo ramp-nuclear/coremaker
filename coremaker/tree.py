@@ -58,19 +58,14 @@ creation in any of the factories under :ref:`Elements`.
 
 """
 
+from collections.abc import Iterable, Sequence
 from enum import Enum, auto
 from itertools import chain, product
 from pathlib import Path, PurePath
-from typing import Any, Iterable, Sequence, Type, TypeVar
+from typing import Any, Self, TypeVar
 
 import matplotlib.pyplot as plt
 import networkx as nx
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
-
 from ramp_core.serializable import Serializable, deserialize_default
 
 from coremaker.component import ConcreteComponent
@@ -115,7 +110,7 @@ class Node(NodeLike):
         }
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         mixture = (
             None
             if d["mixture"] is None
@@ -168,7 +163,7 @@ def _ser(d: dict[PurePath, Sequence[tuple[PurePath, Any]]]) -> dict[str, list[st
 
 def _deser(d: dict[str, list[str]], node_d: dict[PurePath, T]) -> dict[PurePath, list[tuple[PurePath, T]]]:
     return {
-        p: [(p / pp, node_d[p / pp]) for pp in prog] for p, prog in map(lambda x: (PurePath(x[0]), x[1]), d.items())
+        p: [(p / pp, node_d[p / pp]) for pp in prog] for p, prog in ((PurePath(x[0]), x[1]) for x in d.items())
     }
 
 
@@ -228,25 +223,25 @@ class Tree(Serializable):
     def serialize(self) -> tuple[str, dict[str, Any]]:
         return (
             self.ser_identifier,
-            dict(
-                type_key=self.type_key,
-                nodes={str(p): n.serialize() for p, n in self.nodes.items()},
-                inclusive=_ser(self.inclusive),
-                exclusive=_ser(self.exclusive),
-                external_exclusive=_ser(self.external_exclusive),
-            ),
+            {
+                "type_key": self.type_key,
+                "nodes": {str(p): n.serialize() for p, n in self.nodes.items()},
+                "inclusive": _ser(self.inclusive),
+                "exclusive": _ser(self.exclusive),
+                "external_exclusive": _ser(self.external_exclusive),
+            },
         )
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         tree = cls(type_key=d.get("type_key"))
         node_dict = {PurePath(p): deserialize_default(t, supported=supported) for p, t in d["nodes"].items()}
-        d = dict(
-            nodes=node_dict,
-            inclusive=_deser(d["inclusive"], node_dict),
-            exclusive=_deser(d["exclusive"], node_dict),
-            external_exclusive=_deser(d["external_exclusive"], node_dict),
-        )
+        d = {
+            "nodes": node_dict,
+            "inclusive": _deser(d["inclusive"], node_dict),
+            "exclusive": _deser(d["exclusive"], node_dict),
+            "external_exclusive": _deser(d["external_exclusive"], node_dict),
+        }
         for k, v in d.items():
             setattr(tree, k, v)
         return tree
@@ -296,8 +291,7 @@ class Tree(Serializable):
         for path, n in self.nodes.items():
             if n is node:
                 return path
-        else:
-            raise KeyError("The requested node was not found in the tree")
+        raise KeyError("The requested node was not found in the tree")
 
     def roots(self) -> Iterable[PathNode]:
         """Yields the nodes that have no parent."""
@@ -313,10 +307,10 @@ class Tree(Serializable):
 
         """
         yield path
-        for path, _ in chain(
+        for p, _ in chain(
             self.exclusive.get(path, ()), self.inclusive.get(path, ()), self.external_exclusive.get(path, ())
         ):
-            yield from self.lineage_walk(path)
+            yield from self.lineage_walk(p)
 
     def rename(self, oldpath: PurePath, newpath: PurePath) -> None:
         """Rename a path to a node.
@@ -534,8 +528,8 @@ class Tree(Serializable):
             header = node
         if header not in self.nodes:  # if the path isn't there or the node lookup failed
             raise KeyError(f"Could not graft onto {header} because it wasn't in the tree")
-        if any(header / tail in self.nodes for tail in branch.nodes.keys()):
-            clashes = [header / tail for tail in branch.nodes.keys() if header / tail in self.nodes]
+        if any(header / tail in self.nodes for tail in branch.nodes):
+            clashes = [header / tail for tail in branch.nodes if header / tail in self.nodes]
             raise ValueError(f"Cannot graft branch onto tree because there are name clashes: {clashes}")
         self.nodes.update({header / tail: v for tail, v in branch.nodes.items()})
         for attr in ["inclusive", "exclusive", "external_exclusive"]:
@@ -580,7 +574,7 @@ class Tree(Serializable):
         self,
         *,
         path: Path | None = None,
-        size: tuple[float, float] = None,
+        size: tuple[float, float] | None = None,
         node_size=700,
         font_size=12,
         node_color="black",
@@ -611,10 +605,10 @@ class Tree(Serializable):
 
         """
         g = nx.Graph()
-        g.add_edges_from([(p, r, dict(type="exclusive")) for p, lst in self.exclusive.items() for (r, _) in lst])
-        g.add_edges_from([(p, r, dict(type="inclusive")) for p, lst in self.inclusive.items() for (r, _) in lst])
+        g.add_edges_from([(p, r, {"type": "exclusive"}) for p, lst in self.exclusive.items() for (r, _) in lst])
+        g.add_edges_from([(p, r, {"type": "inclusive"}) for p, lst in self.inclusive.items() for (r, _) in lst])
         g.add_edges_from(
-            [(p, r, dict(type="ex-exclusive")) for p, lst in self.external_exclusive.items() for (r, _) in lst]
+            [(p, r, {"type": "ex-exclusive"}) for p, lst in self.external_exclusive.items() for (r, _) in lst]
         )
         edgeless = set(self.nodes) - set(g.nodes)
         g.add_nodes_from(edgeless)
@@ -623,10 +617,10 @@ class Tree(Serializable):
         exclusives = {(u, v): d["type"] for u, v, d in g.edges(data=True) if d["type"] == "exclusive"}
         ex_exclusives = {(u, v): d["type"] for u, v, d in g.edges(data=True) if d["type"] == "ex_exclusive"}
 
-        root = list(self.roots())[0][0]
+        root = next(iter(self.roots()))[0]
         pos = nx.drawing.layout.bfs_layout(g, start=root)
 
-        plt.figure(**(dict(figsize=size) if size is not None else {}))
+        plt.figure(**({"figsize": size} if size is not None else {}))
 
         # Draw nodes and labels
         nx.draw_networkx_nodes(g, pos, node_size=node_size, node_color=node_color)

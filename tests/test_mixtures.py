@@ -2,7 +2,6 @@
 
 import re
 from collections import Counter
-from typing import Dict, Tuple
 
 import hypothesis.strategies as st
 import pytest
@@ -48,7 +47,7 @@ temp_pair = st.tuples(st.floats(), st.floats()).filter(lambda x: abs(x[0] - x[1]
 
 
 @given(isotope_dicts, temp_pair)
-def test_mixture_inequality_when_temperature_is_different(isotopes: Dict[ZAID, float], temps: Tuple[float, float]):
+def test_mixture_inequality_when_temperature_is_different(isotopes: dict[ZAID, float], temps: tuple[float, float]):
     t1, t2 = temps
     mixture_1 = Mixture(isotopes, t1)
     mixture_2 = Mixture(isotopes, t2)

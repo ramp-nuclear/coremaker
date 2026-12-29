@@ -1,7 +1,7 @@
 import itertools as it
+from collections.abc import Callable, Hashable
 from functools import partial
 from math import ceil, floor
-from typing import Callable, Hashable
 
 import numpy as np
 from scipy.linalg import norm
@@ -163,10 +163,10 @@ class SurfaceCache:
         The index of the surface and the surface. None if not found.
         """
         for key in self.calculate_keys(surface):
-            for s in self.heuristics.get(key, tuple()):
+            for s in self.heuristics.get(key, ()):
                 if surface.isclose(s):
                     try:
-                        ind, indexed_surface = self.surfaces_lookup[(s, level)]
+                        ind, _indexed_surface = self.surfaces_lookup[(s, level)]
                     except KeyError:
                         pass
                     else:

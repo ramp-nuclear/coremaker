@@ -1,20 +1,15 @@
 """A planar surface."""
 
 import math
+from collections.abc import Sequence
 from functools import lru_cache
-from typing import Any, Literal, Sequence, Type, TypeVar
-
-from scipy.optimize import linprog
-from scipy.spatial import ConvexHull, HalfspaceIntersection
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from typing import Any, Literal, Self
 
 import numpy as np
 from ramp_core.serializable import Serializable
 from scipy.linalg import norm
+from scipy.optimize import linprog
+from scipy.spatial import ConvexHull, HalfspaceIntersection
 
 from coremaker.protocols.surface import Surface
 from coremaker.transform import Transform
@@ -81,7 +76,7 @@ class Plane(Serializable):
         return self.ser_identifier, {"coeffs": [*self.a, self.b]}
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         return cls(*d["coeffs"])
 
     def __hash__(self):

@@ -1,16 +1,12 @@
 """Concrete implementations for the Grid and Lattice protocols for cartesian geometry."""
 
 import operator
+from collections.abc import Iterable
 from itertools import product
 from string import ascii_uppercase
-from typing import Any, Iterable, Type, TypeVar
+from typing import Any, Self
 
 from ramp_core.serializable import Serializable, deserialize_default
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
 
 from coremaker.grids.lattice import CartesianLattice
 from coremaker.grids.util import deserialize_contents, serialize_contents
@@ -59,7 +55,7 @@ class CartesianGrid(Grid):
         self.lattice = CartesianLattice(center, shape, dimensions, height, mixture)
 
     @classmethod
-    def from_lattice(cls: Type[Self], contents: dict[Site, Element], lattice: CartesianLattice) -> Self:
+    def from_lattice(cls: type[Self], contents: dict[Site, Element], lattice: CartesianLattice) -> Self:
         """Create a Cartesian grid given its lattice and its contents.
 
         Parameters
@@ -79,7 +75,7 @@ class CartesianGrid(Grid):
         return self.ser_identifier, {"contents": serialize_contents(self.contents), "lattice": self.lattice.serialize()}
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], *, supported: dict[str, type[Serializable]]) -> Self:
         contents = deserialize_contents(d["contents"], supported=supported)
         lattice = deserialize_default(d["lattice"], supported=supported, default=CartesianLattice)
         return cls.from_lattice(contents, lattice)

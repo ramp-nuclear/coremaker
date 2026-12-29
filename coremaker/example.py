@@ -89,7 +89,7 @@ hafnium_transforms = {
     "north": Transform(translation=np.array([0, 1, 0]) * lattice_limits[1] * 3 / 4),
     "west": Transform(translation=np.array([-1, 0, 0]) * lattice_limits[0] * 3 / 4),
 }
-hafnium_block_names = {direction: PurePath(f"{direction}_hafnium_block") for direction in hafnium_transforms.keys()}
+hafnium_block_names = {direction: PurePath(f"{direction}_hafnium_block") for direction in hafnium_transforms}
 # noinspection PyTypeChecker
 hafnium_block_nodes = {
     hafnium_block_names[direction]: Node(

@@ -178,7 +178,7 @@ def test_hexprism_raises_for_rotation(rotation):
             FiniteCylinder((1.0, 0.0, 0.0), 1.0, 1.0, (0.0, 0.0, 1.0)),
             (Plane(0, 0, 1, -0.5), -Plane(0, 0, 1, 0.5), Cylinder((1.0, 0.0, 0.0), 1.0, (0.0, 0.0, 1.0), inside=True)),
         ),
-        (infiniteGeometry, tuple()),
+        (infiniteGeometry, ()),
         (Circle((1, 0), 3.0), (Cylinder((1.0, 0, 0), 3.0, (0, 0, 1), inside=True),)),
         (
             Rectangle((1, 0), (1, 2)),

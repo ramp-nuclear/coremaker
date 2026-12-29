@@ -9,5 +9,5 @@ from coremaker.mesh import jsonable as mesh_json
 from coremaker.surfaces import jsonable as surf_json
 from coremaker.tree import Tree, Node
 
-__all__ = ["jsonable", "Mixture"]
-jsonable = set([*surf_json, *geom_json, _ChG, Mixture, Tree, Node, *grid_json, Core, *mesh_json])
+__all__ = ["Mixture", "jsonable"]
+jsonable = {*surf_json, *geom_json, _ChG, Mixture, Tree, Node, *grid_json, Core, *mesh_json}

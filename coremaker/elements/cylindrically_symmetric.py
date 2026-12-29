@@ -1,7 +1,7 @@
 import math
+from collections.abc import Sequence
 from itertools import pairwise, product, repeat
 from pathlib import PurePath
-from typing import Sequence
 
 import numpy as np
 from cytoolz import first
@@ -247,9 +247,9 @@ def ChunkedAnnulusTree(
     lengths = axial_split(length, axial_resolution)
     transforms = _piece_translations(lengths, axis)
     piece_paths = []
-    for (transform, piece_length), (inner_radius, outer_radius) in product(zip(transforms, lengths), pairwise(radii)):
-        geometry = _cylindrically_symmetric_geometry(outer_radius, piece_length, axis, center, inner_radius)
-        name = f"Piece:({inner_radius:.1e}<r<{outer_radius:.1e}, c={', '.join(f'{c + t:.1e}' for c, t in zip(center, transform))})"
+    for (transform, piece_length), (inner_r, outer_r) in product(zip(transforms, lengths), pairwise(radii)):
+        geometry = _cylindrically_symmetric_geometry(outer_r, piece_length, axis, center, inner_r)
+        name = f"Piece:({inner_r:.1e}<r<{outer_r:.1e}, c={', '.join(f'{c + t:.1e}' for c, t in zip(center, transform))})"
         path = root_path / PurePath(name)
         element.nodes[path] = Node(geometry, mixture=mixture, transform=Transform(transform))
         piece_paths.append(path)
@@ -339,9 +339,9 @@ def UnequallyChunkedAnnulusTree(
     radii = radial_split(outer_radius, inner_radius=inner_radius)
     transforms = _piece_translations(lengths, axis)
     piece_paths = []
-    for (transform, piece_length), (inner_radius, outer_radius) in product(zip(transforms, lengths), pairwise(radii)):
-        geometry = _cylindrically_symmetric_geometry(outer_radius, piece_length, axis, center, inner_radius)
-        name = f"Piece:({inner_radius:.1e}<r<{outer_radius:.1e}, c={', '.join(f'{c + t:.1e}' for c, t in zip(center, transform))})"
+    for (transform, piece_length), (inner_r, outer_r) in product(zip(transforms, lengths), pairwise(radii)):
+        geometry = _cylindrically_symmetric_geometry(outer_r, piece_length, axis, center, inner_r)
+        name = f"Piece:({inner_r:.1e}<r<{outer_r:.1e}, c={', '.join(f'{c + t:.1e}' for c, t in zip(center, transform))})"
         path = root_path / PurePath(name)
         element.nodes[path] = Node(geometry, mixture=mixture, transform=Transform(transform))
         piece_paths.append(path)
